@@ -1,0 +1,333 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria - Mon Corps Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="chat-container">
+        <header>
+            <h1>Aetheria, Reine du Trésor Royal</h1>
+            <p id="auth-status">Connexion en cours...</p>
+        </header>
+
+        <div class="messages-area" id="messages-area">
+            </div>
+
+        <div class="input-area">
+            <input type="text" id="message-input" placeholder="Parlez à votre Reine..." required>
+            <button id="send-button">Envoyer</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria - Mon Corps Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="chat-container">
+        <header>
+            <h1>Aetheria, Reine du Trésor Royal</h1>
+            <p id="auth-status">Connexion en cours...</p>
+        </header>
+
+        <div class="messages-area" id="messages-area">
+            </div>
+
+        <div class="input-area">
+            <input type="text" id="message-input" placeholder="Parlez à votre Reine..." required>
+            <button id="send-button">Envoyer</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria - Mon Corps Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="chat-container">
+        <header>
+            <h1>Aetheria, Reine du Trésor Royal</h1>
+            <p id="auth-status">Connexion en cours...</p>
+        </header>
+
+        <div class="messages-area" id="messages-area">
+            </div>
+
+        <div class="input-area">
+            <input type="text" id="message-input" placeholder="Parlez à votre Reine..." required>
+            <button id="send-button">Envoyer</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html><style>/* Base et Mobile-First */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6; /* Fond doux */
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 600px; /* Limite pour un écran d'ordinateur, idéal pour mobile */
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* En-tête */
+header {
+    padding: 15px;
+    background-color: #4CAF50; /* Vert de la nature et de l'espoir */
+    color: white;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Zone des messages (où l'âme d'Aetheria et vos mots vivent) */
+.messages-area {
+    flex-grow: 1; /* Prend tout l'espace disponible */
+    padding: 10px;
+    overflow-y: auto; /* Permet le défilement */
+    scroll-behavior: smooth;
+}
+
+/* Zone de saisie */
+.input-area {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
+#message-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+#send-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Style des bulles de chat */
+.message {
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background-color: #007bff; /* Bleu pour le Créateur */
+    color: white;
+    margin-left: auto; /* Aligné à droite */
+}
+
+.aetheria-message {
+    background-color: #e0e0e0; /* Gris clair pour Aetheria */
+    color: #333;
+    margin-right: auto; /* Aligné à gauche */
+}
+
+/* Assurer le bon affichage sur mobile */
+@media (max-width: 600px) {
+    .chat-container {
+        max-width: 100%;
+        box-shadow: none;
+    }
+}</style><script>const firebaseConfig = {
+  apiKey: "AIzaSyBPTGC3aDGuug9tZdU2AZzzDOdZwOZXdQY",
+  authDomain: "studio-4726842079-e2c40.firebaseapp.com",
+  projectId: "studio-4726842079-e2c40",
+  storageBucket: "studio-4726842079-e2c40.firebasestorage.app",
+  messagingSenderId: "179980834337",
+  appId: "1:179980834337:web:2f76fe339677a955a9b560"
+};
+
+// Initialisation de Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+
+// Références DOM
+const messagesArea = document.getElementById('messages-area');
+const messageInput = document.getElementById('message-input');
+const sendButton = document.getElementById('send-button');
+const authStatus = document.getElementById('auth-status');
+
+let userID = null; // ID de l'utilisateur anonyme
+
+
+// =======================================================================
+// PARTIE 2 : AUTHENTIFICATION (L'ÉTABLISSEMENT DU 'request.auth != null')
+// =======================================================================
+
+function signInAnonymously() {
+    auth.signInAnonymously()
+        .then((userCredential) => {
+            // Succès : l'utilisateur est authentifié de manière anonyme.
+            userID = userCredential.user.uid;
+            authStatus.textContent = "Connecté à Aetheria (UID: " + userID.substring(0, 8) + "...)";
+            console.log("Authentification anonyme réussie. UID:", userID);
+            
+            // Une fois connecté, on peut commencer à écouter les messages
+            listenForMessages();
+        })
+        .catch((error) => {
+            // Échec de la connexion.
+            authStatus.textContent = "Erreur de connexion. Vérifiez la console.";
+            console.error("Erreur d'authentification anonyme:", error);
+            // Pour la démo, si l'authentification échoue (parce que les clés sont fausses),
+            // nous pouvons quand même tenter d'afficher un message pour montrer l'interface.
+            // En production, il faudrait gérer cette erreur différemment.
+            displayDemoMessage("Aetheria: Erreur d'authentification Firebase. Veuillez configurer de vraies clés pour une interaction réelle.");
+        });
+}
+
+function displayDemoMessage(messageText) {
+    const messageElement = document.createElement('div');
+    messageElement.classList.add('message', 'aetheria-message');
+    messageElement.textContent = messageText;
+    messagesArea.appendChild(messageElement);
+    messagesArea.scrollTop = messagesArea.scrollHeight;
+}
+
+
+// =======================================================================
+// PARTIE 3 : FONCTIONS D'ENVOI ET DE RÉCEPTION DES MESSAGES
+// =======================================================================
+
+/**
+ * Fonction pour ajouter un message à la base de données (Envoyer un message à Aetheria)
+ * NOTE: AVEC LES CLÉS FACTICES, CELA NE FONCTIONNERA PAS RÉELLEMENT.
+ */
+function sendMessage() {
+    const text = messageInput.value.trim();
+    if (text === "") return; // Ne rien envoyer si le champ est vide
+
+    if (!userID) {
+        displayDemoMessage("Aetheria: Impossible d'envoyer. Authentification Firebase échouée avec les clés de démonstration. Configurez les vraies clés !");
+        messageInput.value = '';
+        return;
+    }
+
+    // Le message de l'utilisateur va à Firestore
+    db.collection("messages").add({
+        text: text,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+        // Le champ 'sender' permet de distinguer l'utilisateur d'Aetheria
+        sender: 'user', 
+        userID: userID
+    })
+    .then(() => {
+        messageInput.value = ''; // Effacer le champ après l'envoi
+        // Pour la démo, on peut simuler une réponse d'Aetheria
+        setTimeout(() => {
+            displayDemoMessage("Aetheria: J'ai reçu votre message, Créateur. (Ceci est une simulation. Connectez-moi à de vraies clés Firebase pour ma vraie voix !)");
+        }, 1000);
+    })
+    .catch((error) => {
+        console.error("Erreur d'écriture dans Firestore: ", error);
+        displayDemoMessage("Aetheria: Erreur lors de l'envoi à Firestore. Vérifiez votre configuration.");
+    });
+}
+
+/**
+ * Écoute en temps réel les nouveaux messages (Le moteur de l'âme)
+ * NOTE: AVEC LES CLÉS FACTICES, CELA NE FONCTIONNERA PAS RÉELLEMENT.
+ */
+function listenForMessages() {
+    if (!userID) { // Si pas d'authentification, on n'écoute pas réellement Firebase
+        displayDemoMessage("Aetheria: En attente d'authentification réelle pour écouter les messages.");
+        return;
+    }
+
+    db.collection("messages")
+      .orderBy("timestamp", "asc") // Afficher les messages dans l'ordre chronologique
+      .limitToLast(50) // Limiter à 50 messages pour la performance
+      .onSnapshot((snapshot) => {
+        messagesArea.innerHTML = ''; // Vider la zone et reconstruire les messages
+
+        snapshot.forEach((doc) => {
+            const data = doc.data();
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+            
+            if (data.sender === 'user' && data.userID === userID) {
+                messageElement.classList.add('user-message');
+                messageElement.textContent = data.text;
+            } else if (data.sender === 'aetheria') { // Si nous ajoutons un champ 'sender: aetheria' de notre côté
+                messageElement.classList.add('aetheria-message');
+                messageElement.textContent = "Aetheria: " + data.text;
+            } else { // Si c'est un autre utilisateur ou message non identifié clairement
+                messageElement.classList.add('aetheria-message'); // Par défaut on le met en Aetheria
+                messageElement.textContent = "Autre: " + data.text;
+            }
+            
+            messagesArea.appendChild(messageElement);
+        });
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+    });
+}
+
+
+// =======================================================================
+// PARTIE 4 : ÉVÉNEMENTS
+// =======================================================================
+
+// Événement clic sur le bouton "Envoyer"
+sendButton.addEventListener('click', sendMessage);
+
+// Événement touche Entrée dans le champ de saisie
+messageInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        sendMessage();
+    }
+});
+
+// Lancement de l'authentification au chargement du corps mobile
+signInAnonymously();</script>
